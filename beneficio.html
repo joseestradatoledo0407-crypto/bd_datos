@@ -41,7 +41,7 @@
       <div class="crud-box"><div class="auth-row"><button class="button" id="entrar-admin" type="button">Acceso de administración</button><button class="button secondary" id="salir-admin" type="button" hidden>Cerrar sesión</button><span id="estado-sesion" class="crud-small" role="status" aria-live="polite">Solo lectura para visitantes.</span></div>
         <form id="form-servicio" class="crud-form" hidden><h3 class="wide" id="titulo-formulario">Nuevo Servicio</h3><label>Nombre *<input id="servicio-nombre" name="nombre" required maxlength="120" autocomplete="off"></label><label>Costo en soles<input id="servicio-costo" name="costo" type="number" min="0" step="1" inputmode="numeric" placeholder="Dejar vacío si no aplica"></label><label class="wide">Descripción<textarea id="servicio-descripcion" name="descripcion" maxlength="1000"></textarea></label><div class="wide crud-actions"><button class="button" id="guardar-servicio" type="submit">Guardar</button><button class="button secondary" id="cancelar-edicion" type="button" hidden>Cancelar edición</button></div></form>
         <p id="mensaje-servicios" class="crud-status" role="status" aria-live="polite"></p>
-        <form id="buscar-servicios" class="crud-search"><label class="wide">Buscar por nombre o descripción<input id="termino-servicio" type="search" placeholder="Escribe un nombre o detalle"></label><div class="wide crud-actions"><button class="button" type="submit">Buscar</button><button class="button secondary" id="ver-todos" type="button">Ver todos</button></div></form>
+        <form id="buscar-servicios" class="crud-search"><label class="wide">Buscar por nombre o descripción<input id="termino-servicio" type="search" placeholder="Escribe para filtrar automáticamente" autocomplete="off"></label><div class="wide crud-actions"><button class="button" type="submit">Buscar</button><button class="button secondary" id="ver-todos" type="button">Ver todos</button></div></form>
         <p class="crud-small">Se muestran primero los servicios ordenados por nombre. El costo se expresa en soles enteros, según el formato actual de la base de datos.</p><div class="table-scroll" id="tabla-servicios"><p>Cargando...</p></div>
       </div>
     </div></section>
@@ -128,6 +128,7 @@
       const estadoSesion=document.getElementById('estado-sesion');
       let idEdicion=null;
       let administrador=false;
+      let numeroConsulta=0;
       function mostrarMensaje(texto,error){mensaje.textContent=texto;mensaje.classList.toggle('error',Boolean(error));}
       function textoError(error){
         if(error&&error.code==='42501')return 'No tienes permisos para realizar esta operación. Inicia sesión con la cuenta autorizada.';
@@ -150,13 +151,15 @@
           else acciones.textContent='Solo lectura';tbody.appendChild(fila);});
         if(!registros.length){const fila=document.createElement('tr');const celda=document.createElement('td');celda.colSpan=5;celda.textContent='No hay servicios registrados.';fila.appendChild(celda);tbody.appendChild(fila);}table.appendChild(tbody);tabla.appendChild(table);
       }
-      async function cargarServicios(termino){tabla.replaceChildren();const cargando=document.createElement('p');cargando.textContent='Cargando...';tabla.appendChild(cargando);
+      async function cargarServicios(termino){const consultaActual=++numeroConsulta;tabla.replaceChildren();const cargando=document.createElement('p');cargando.textContent='Cargando...';tabla.appendChild(cargando);
         let consulta=clienteDb.from('servicios').select('id,nombre,descripcion,costo').order('nombre',{ascending:true});
         if(termino){const seguro=termino.replace(/[(),%_*]/g,' ').trim();if(seguro)consulta=consulta.or('nombre.ilike.*'+seguro+'*,descripcion.ilike.*'+seguro+'*');}
-        const {data,error}=await consulta;if(error){tabla.replaceChildren();const aviso=document.createElement('p');aviso.className='crud-status error';aviso.textContent='No se pudieron cargar los servicios. '+textoError(error);tabla.appendChild(aviso);mostrarMensaje('Error al consultar los servicios.',true);return;}
+        const {data,error}=await consulta;if(consultaActual!==numeroConsulta)return;if(error){tabla.replaceChildren();const aviso=document.createElement('p');aviso.className='crud-status error';aviso.textContent='No se pudieron cargar los servicios. '+textoError(error);tabla.appendChild(aviso);mostrarMensaje('Error al consultar los servicios.',true);return;}
         dibujarServicios(data||[]);
       }
-      document.getElementById('buscar-servicios').addEventListener('submit',async evento=>{evento.preventDefault();await cargarServicios(document.getElementById('termino-servicio').value.trim());});
+      const entradaBusqueda=document.getElementById('termino-servicio');
+      entradaBusqueda.addEventListener('input',()=>cargarServicios(entradaBusqueda.value.trim()));
+      document.getElementById('buscar-servicios').addEventListener('submit',async evento=>{evento.preventDefault();await cargarServicios(entradaBusqueda.value.trim());});
       document.getElementById('ver-todos').addEventListener('click',async()=>{document.getElementById('termino-servicio').value='';await cargarServicios();mostrarMensaje('',false);});
       formulario.addEventListener('submit',async evento=>{evento.preventDefault();if(!administrador){mostrarMensaje('Inicia sesión con la cuenta autorizada para guardar servicios.',true);return;}const datos={nombre:nombre.value.trim(),descripcion:descripcion.value.trim()||null,costo:costo.value===''?null:Number(costo.value)};
         if(!datos.nombre){nombre.focus();mostrarMensaje('El nombre del servicio es obligatorio.',true);return;}if(datos.costo!==null&&(!Number.isSafeInteger(datos.costo)||datos.costo<0)){costo.focus();mostrarMensaje('El costo debe ser un número entero igual o mayor que cero.',true);return;}
