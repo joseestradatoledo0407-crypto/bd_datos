@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183b36">
+  <meta name="description" content="Noticias recientes sobre podología y salud de los pies.">
+  <title>Noticias de podología | Elena Toledo</title>
+  <style>
+    :root{--tinta:#183b36;--verde:#276b59;--menta:#e6f0e9;--crema:#f8f7f2;--gris:#526860;--borde:#dce5de;--coral:#dc8068;--blanco:#fff}
+    *{box-sizing:border-box}body{margin:0;background:var(--crema);color:var(--tinta);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}a{color:var(--verde)}a:focus-visible,button:focus-visible{outline:3px solid #d17a40;outline-offset:3px}.contenedor{width:min(1080px,calc(100% - 36px));margin:auto}.barra{background:var(--tinta);color:white}.barra .contenedor{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}.barra a{color:white;text-decoration:none;font-weight:700}.portada{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:36px;padding:44px 0 30px}.etiqueta{color:var(--verde);font-size:.75rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}h1,h2{font-family:Georgia,"Times New Roman",serif;line-height:1.12;letter-spacing:-.035em}h1{font-size:clamp(2.5rem,6vw,4.6rem);margin:12px 0}h2{font-size:clamp(1.7rem,3vw,2.5rem);margin:0}.portada p{color:var(--gris);max-width:560px}.fotos{display:grid;grid-template-columns:1.5fr .8fr;gap:10px;align-items:stretch}.fotos figure{margin:0;min-width:0}.fotos img{display:block;width:100%;height:260px;object-fit:cover;border-radius:20px;background:var(--menta)}.fotos figure+figure img{height:260px}.fotos figcaption{font-size:.67rem;color:var(--gris);line-height:1.3;margin-top:4px}.acciones{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.boton{border:0;border-radius:999px;padding:12px 20px;background:var(--verde);color:white;font:inherit;font-weight:800;cursor:pointer}.cabecera{display:flex;align-items:end;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:1px solid var(--borde);padding:22px 0 15px}.meta{margin:4px 0;color:var(--gris);font-size:.88rem}.lista{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:14px}.noticia{background:var(--blanco);border:1px solid var(--borde);border-radius:17px;padding:18px;display:grid;grid-template-columns:40px 1fr;gap:12px;break-inside:avoid}.numero{height:38px;width:38px;border-radius:12px;display:grid;place-items:center;background:var(--menta);color:var(--verde);font-weight:800;font-variant-numeric:tabular-nums}.noticia h3{font-size:1.08rem;line-height:1.35;margin:0 0 8px}.noticia h3 a{text-decoration:none;color:var(--tinta)}.noticia h3 a:hover{text-decoration:underline}.origen{font-size:.82rem;color:var(--gris);margin:0}.pie{padding:26px 0;color:var(--gris);font-size:.85rem}.aviso{padding:16px;background:var(--menta);border-radius:12px}.total{font-weight:700;margin:16px 0}
+    @media(max-width:760px){.portada,.lista{grid-template-columns:1fr}.portada{gap:18px;padding-top:24px}.fotos img,.fotos figure+figure img{height:175px}.noticia{padding:15px}}
+    @media print{body{background:white;color:#111;font-size:10pt}.barra,.acciones,.fotos,.pie,.sin-imprimir{display:none!important}.contenedor{width:100%}.portada{display:block;padding:0 0 8px}.cabecera{padding:8px 0}.lista{display:block}.noticia{border:0;border-bottom:1px solid #ccc;border-radius:0;padding:8px 0;display:grid;grid-template-columns:30px 1fr}.numero{height:26px;width:26px;background:white;color:#111}.noticia h3{font-size:11pt;margin:0}.noticia a{color:#111;text-decoration:none}.origen{color:#333}}
+  </style>
+</head>
+<body>
+  <header class="barra"><div class="contenedor"><a href="index.html">← Podología Elena Toledo</a><span>Boletín de salud</span></div></header>
+  <main class="contenedor">
+    <section class="portada">
+      <div><span class="etiqueta">Actualidad podológica</span><h1>Noticias de podología</h1><p>Un vistazo a las publicaciones recientes sobre el cuidado de los pies, la práctica podológica y temas relacionados.</p><div class="acciones"><button class="boton" id="pdf" type="button">Exportar a PDF</button></div></div>
+      <div class="fotos">
+        <figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Podiatry2.jpg" alt="Profesional examinando el dedo del pie" width="604" height="453"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Podiatry2.jpg">Wine france · dominio público</a></figcaption></figure>
+        <figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/RDT_20260101_0955274642453888496278310.jpg" alt="Evaluación de la postura del pie al estar de pie" width="665" height="737"><figcaption><a href="https://commons.wikimedia.org/wiki/File:RDT_20260101_0955274642453888496278310.jpg">AnnaAndersson00 · CC0</a></figcaption></figure>
+      </div>
+    </section>
+    <section aria-labelledby="titulo-lista">
+      <div class="cabecera"><div><span class="etiqueta">Edición del boletín</span><h2 id="titulo-lista">Últimas 20 noticias</h2><p class="meta" id="actualizado">Consultando la fecha de edición…</p></div><span class="meta">Ordenadas de más reciente a más antigua</span></div>
+      <p class="meta">Titulares recopilados de Google Noticias. Abre cada noticia para leerla en su medio de origen.</p>
+      <ol class="lista" id="lista" aria-label="Noticias de podología"></ol>
+      <p class="total" id="total" aria-live="polite"></p>
+      <p class="meta sin-imprimir">La edición se actualiza automáticamente mediante el repositorio. Para guardar el boletín, elige «Guardar como PDF» en la ventana de impresión.</p>
+    </section>
+  </main>
+  <footer class="pie contenedor">Podología Elena Toledo · El Agustino · <a href="https://wa.me/51926931022">WhatsApp</a></footer>
+  <!-- INICIO_NOTICIAS -->
+  <script id="noticias-datos" type="application/json">
+{
+  "actualizado": "2026-12-19T18:45:41.2010073+00:00",
+  "noticias": [
+    {
+      "titulo": "Residencia para la Superación recibió operativo de podología en beneficio de sus participantes",
+      "fuente": "Diócesis de Temuco",
+      "enlace": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQREhSbWJzcnd4dl9JU01Ma1pqWWlTMXcxVlBEUm8wTy1fbWFQdWxxLS1TbGc2aVRsNkYxLVphdnFQRnBKZ0tHSDZFTHBveXFIdkYtY2owY01QQm9IREtYaDBqS1JVdkRncE01b1p1VVZJUmlhM3I4QTI2TzVVd2w1NU9kbVQtWGZFOTdWdFBFRzQzZ3BROExzdnhCem1GTGxZZEJIWHNndDZaeFdaZ3RleXo4R0dEN1lHQVQ3aFFR?oc=5",
+      "fecha": "2026-12-17T16:44:00.0000000+00:00"
+    },
+    {
+      "titulo": "El Paso acerca servicios de fisioterapia, podología y peluquería a las personas dependientes en sus propios domicilios",
+      "fuente": "Diario Palmero",
+      "enlace": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxOa2V5aHNhczlxX1QtdUYxZ0tBMHhqdkpXR1NCZmNCemY3aV8yZEJ5VUlWQU9IUUs1THo2aDd5ZlFuWl9Vd1QtcENZRklfdlA2VlV1Y3RjclM2dlhZdjUyLXE4cEhkTG9DOWRNQlVPTTBINTFuSFY0Ri1fUFJUbHhPd0NVb2J2UEcyc3pyYmJMZGpjOVFUVm1WeTdSVXdZQU81cFBtYWRCZDNlcWZwbVA5UDdiTjczajFuSklUMm1hY1V5dWUybW9Td2t0MzJjVFBQeVV5Q29ybGxvUDFabExKX084a1ZIVmhlbXc?oc=5",
+      "fecha": "2026-12-17T12:37:00.0000000+00:00"
+    },
+    {
+      "titulo": "María Jesús, podóloga: \"Caminar por casa con zapatillas hace que los músculos se vuelvan más débiles\"",
+      "fuente": "Vanitatis",
+      "enlace": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPRG5ZN1VQLWFkNWZ0enBYUzVlWVdwWW8zNmhONlUyRlRhbmMxV2lDVFVxOThqejdSU3FXN0NwZVF0WFdWYmtOdk5IR05nV1VhLUxnMVlrSHdtREFja1ZGSEdCZ1BIRVJONHR3Z3NnajE5UEUxaVh2dXh5cGdFdzVBQ3AzUW9QWjd1VzRpNkplbDQzN0NaTXZEZDhfWjlQU2x4VzJ4enlLQnZ4clRnY05UT2hwbHpocjRUOUpWNHZiZk9LYXVxdWZB?oc=5",
+      "fecha": "2026-12-17T06:38:00.0000000+00:00"
+    },
+    {
+      "titulo": "Los Centros Municipales de Salud brindarán jornadas de cuidado del Pie Diabético",
+      "fuente": "Notitdf",
+      "enlace": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPZm9TOUxaRjNBQmtyOTlOUUVzTHo4X1pyR2JIbVNRYlplOTM1Ql93NzdZUXRuZFp1Q0p2RVlVQ3dMV2hOVTJ1ZnlORm11MXhQUm5wSmMyOUlaUTVsTzFJOVlGaFFhV1VUOTF1ajJzaXJwYnIyM25SU01uenByQWNmVTNNWWxtVk1vcnJVSnV0VFlPZDNlVFBVN0lueVJ4NEZXY0dtSjBDYTc?oc=5",
+      "fecha": "2026-12-17T01:59:35.0000000+00:00"
+    },
+    {
+      "titulo": "Entumecimiento de los pies y riesgo de mortalidad en adultos mayores: Un nuevo hallazgo inquietante",
+      "fuente": "Reporte Asia",
+      "enlace": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQdTZjUmFYSEpnQVpZWDcwampyNkJWRXBKUjkxeDlMOXVYaGFVYmZYc0tfU05MXzh2SlBaak9wLUhPUTVjazRuaUx4T19kYXJ2U0JwV1pvWWxmdEJjTmJJM3BrNmFpa1JfbWhpMEdVZEZuQXNpbE5ZODVsa1dyWEx5MnpZWHg3NDRnSF9HcEtEMFdCRzhHbC1SdzNzUWxvYWd4dG1vWXhxLW1JT2dDRUZ3VUdLdEl1dndzQmw1MXUwd2xvZjVfV3pqMU1mMTJfamRnTzZjUVRmeUdMUmdkLVE2a2tNaw?oc=5",
+      "fecha": "2026-12-16T20:47:53.0000000+00:00"
+    },
+    {
+      "titulo": "Podólogas de Copiapó regalarán 100 atenciones el 22 de diciembre: \"No queremos que la podología sea un lujo\"",
+      "fuente": "Madero CL",
+      "enlace": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBVQXdNbkFvcHlqelIxODFHZ1hINHVlNGxrMnYtNVc1aDluX2ZFOUxuaHpuZS1wLTczREV4YkFHMnZ4X0g2MkFPcnRxSVJSTkFGVmJWWWVLUW1FUDBjT3kzUGxZeGUta0NyR3lEaUMxVDV2cHB4TEgxWnNUNA?oc=5",
+      "fecha": "2026-12-16T18:30:03.0000000+00:00"
+    },
+    {
+      "titulo": "El Ateneo inicia el curso con una mirada a la labor de la podología en Madagascar",
+      "fuente": "Ateneo de Sevilla",
+      "enlace": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOdVljZFB1Z2tZbVpyYWYxX0lnQXRhUHR0RjJVYXFpVExfczRZdGw5TjVHdzV5dGFHVGZubTg4c0NyQml2cl8zZmJNLVk2NThCVmZtNjVCNkF3SHotV2VoSFItWnhWRWdZNUN6dmtMOVd6N1V5REFONF9IVmh1Z3MzaUFUcnJRQ1hMcTIyWV80Q3FlQVhaZkpWcDBXYS1RcTNxN1pYMm1XQnhBYVdiVkdldUd3aw?oc=5",
+      "fecha": "2026-12-16T12:00:54.0000000+00:00"
+    },
+    {
+      "titulo": "La demanda vecinal marca el estreno del servicio gratuito de podología en Barreiros",
+      "fuente": "AQUÍ Diario",
+      "enlace": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOcTdTUzZuN0N0QUMzVDI1akdwQTRoWks2SVJMSjc4OTFuaFBjbDVyOUtrd0E5TTVpZ0RkX1A2dFVVQTgzLVg5UWJNcmdGZ0U5bUV1cjJoQUpoUnZucmQzR0N3Z3BJeDlOMTUzMGZFRjAtb0dubXhnaG5IX3hmVDNjYnl0dHdPV0RsamR1SVoyMnVXd1FyTmd5dmpCd1VQV19vRFM2MkM2SXNacldhWTRlZndnVkFLcGtkYks5Y2tkbHU0VFZQSS1VNER0YmtyNEpHR1BpbW9hOTVLc1I0bXRJTdIB5gFBVV95cUxOTk5Pc0hfd01TV09sY3BEMGN2OURRRXVPcmtSaWhiVzZVQzVkY09KcXZmdkI4S21KdVp4UGJYQmRhcjdobGpfZ1RvQzJlLThUYndCelo2Q0VpNVlZQ3FyNlVTdzg5TC1uTTh6UERRYzB1b0JrMldJaG9iMThSTnRodlZqU1oxd05lZkdDREY3WjJWT0xEV05DN21fWHY2Yk1ZaWx6dzM3N3cwUWpJbm5wazh6Yi1vMzhyRVMyUjhlOExmNWpyT3ZjY3lBMzhDNmd4azRJY2wwSE16N1RGZTlNeF82czR2QQ?oc=5",
+      "fecha": "2026-12-16T11:22:19.0000000+00:00"
+    },
+    {
+      "titulo": "El nuevo servicio gratuito de podología de Barreiros registra una gran demanda vecinal",
+      "fuente": "AMariñaXa",
+      "enlace": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOZHVlM3g5YWR3Vi1UWkd3MEtvZkQyODRocXoySGVIemR6V1dPSFN3QTdTcUlxV2ltMWZiQ3NGVHBXNHpNOVdOZmJZYTFUWlpSaGo3d3pkOG9FS2duM2VNNERkaHZON2k3RWVCNTNDMzNpZnJKSzB0Z0trSG1QS1gwMTRnYXA5YVZyakNyUV96TGRGOHV6aHBYcUZESlJDMUZoQ0ZxLTNZa2FXd3N4NkxjTHZOQmFNdzhsZWpTekdhMk1Hdw?oc=5",
+      "fecha": "2026-12-16T10:59:23.0000000+00:00"
+    },
+    {
+      "titulo": "Heridas que no cierran: la crisis invisible del pie diabético",
+      "fuente": "El Economista",
+      "enlace": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOcnRWbE1RNmllYV91N3AyNjN6TVVzX2l6bWRyejFiMW03WmJqS1VuVEtFMTI1bmNOTXR1Z3BZV3RFR1hrRUhjOEdYdm85MXp0TGdQU3g4TzFqVDNFaWdTNjJvOFB4dGM5bFJHdVFkQ2NkTEdmdlBGY3hCSHpfYUFkck9tdTFHTC1TQmhLeUZNQjNqODZvZGF5aW0wN2JSNzFNOUQxQmFMSEl2cmvSAbABQVVfeXFMTW5HLVdjN1g2djJEd1hYLVhKd0tZYTdBQ0RaLVptUUNvTDVHaFNuMG42NVJKYzNqTGp4Rk5ENWZhektCT1ZSYnZNUE5JbFZ3aXRzdTRBOGhWbmlhWHZvcDFUemdENjJ6VUJtLWtMTG1PNFFIa01Cc0tSanpjR2RUcHd2dWNCakxJVVgwRG1Edl83U1F4c1RXcU5JejB5MVJ6QlNlbTlleWs2eWJMYlIzM0E?oc=5",
+      "fecha": "2026-12-16T06:26:42.0000000+00:00"
+    },
+    {
+      "titulo": "La unidad especializada del Hospital Regional logra evitar el 90 % de las amputaciones por pie diabético",
+      "fuente": "Diario Sur",
+      "enlace": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPczhzaC0taVhaWUV3TlNMeWdHRWJ5Z3lHWk01N1dsNzZRMm5lMTZWVDBHc21vS3A1ODJVdmNoSXlZZlNLLWNyYThVRloxUmRtaUk0bndFV3hWVEpxVFIwNHZKb2hBR0dZa21TVXR3bUFnUDI0a2RqVlF1RTRJRGtyUDhZbVg3LVhkTnRpQ3hfZ1QyQmRwNjFPX09MUFJrbEhReGZ0WjczeHJSOENtajFRaWlmNVo2dmNIcWhneGZ30gHDAUFVX3lxTE9NdmVPUWdDZW9mQUhaS08tRmFQalJYRTZyRTRPSUlWZFUxelhHMHpnLWoycnVSNWxWd1NkcVh1bG5MVkd1cHZuVElaeWlFRGtLczZVdFRBZ1UtZTg5eWdySE9EM2ZBQU1YTVVUeU9mT0tIVW1hZURSOVFJMnpyZmpVWmxfRmJrSGRQMFR5YWJabG14c2lPMWY2T0ZCSTZYeXlaMzd6UTNUdHByVHg5M19DWUJjcklVRGtocVJuVGc1dVFKZw?oc=5",
+      "fecha": "2026-12-16T04:45:25.0000000+00:00"
+    },
+    {
+      "titulo": "Pie diabético en Panamá: CSS advierte sobre complicaciones por falta de control de la diabetes",
+      "fuente": "Telemetro",
+      "enlace": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQOFBLSFRScW1YbmtGUFpBVjZzMkg2aFFwY2ExaFJiZWFpczdMODNXRUx6YzJzZUctSnN1b1NzaEZ6TU1iUWVLZzk5azZ2UDliWFZVNTRtdWxKdEhwaW9RSUNsdjhHaElKdGJzMFl5WXNQZGU0NVBaNENXTFhjd25fMkNhclNLN19RN3dYUEpHZWo2RkFlWmJTVEc0MTJpXzV4REFXbC1IX3FURG1Nb3B1ZUpMZVhfMDlkVkQ2N9IBwgFBVV95cUxPWXFGWTJ5OVBBd0xfeEVHWXR2cVo2VTk5QkZHRzhORndCVHl1aS1UcnotX1BZejJnMlU5WkFyVTQ1QjRtbEJndXczRTRGcUdla0dCSkxWSEMySG90VTZ2UnNNOGt1SHJiR1Rjb3l3VUxHU080emp0M0dPQl9mYV9zMFZpUWxDWDVPQjdvUjdRN1hEWDk4X0NHeG1wQXdvaEdXaXNWUUh0dWxMZng1Y1JublVWd0NpNWNfQjZ5UzlnLWhxdw?oc=5",
+      "fecha": "2026-12-15T18:31:00.0000000+00:00"
+    },
+    {
+      "titulo": "Juan Ignacio Martínez participará mañana en el 42 Congreso Nacional de Podología",
+      "fuente": "Levante UD | Web Oficial",
+      "enlace": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPTzVEMWlOYm1WQ1JnbFNtMTN0T2lpa1pmOGE2d2FtTDB4SlUtbTlGWHVwNGZDSTEzTi03c3phRFRabWZvRjJmbDFRU2I0WlhwTG85NzE3bTE0a1VSTURZSnVJdlhwX2JQQzRsZ1JlM05tbGM3MWRHNmNZQThwSUVDcEhLQ2ZPOWVPNENhY3ZKU3c5SmxYS2RiSjI5cUFJMnBXTmpxQmdrdWV5SVpNeW11dVFFWWFhQQ?oc=5",
+      "fecha": "2026-12-14T21:44:40.0000000+00:00"
+    },
+    {
+      "titulo": "El aviso de un podólogo por el problema del dedo pequeño del pie que puede alterar la forma de andar",
+      "fuente": "ABC",
+      "enlace": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNRnR1RXgta05TQ0FwSlRZb2FKeWp6MEJNVFl0MW1WVTYwQnRwNnlpSnljMExNNGdhSm9xOUpfS3YtZ0lhM0w4NjlrNGlWTTNHSTJqU19JYXp3OTJPLS0zOGUtcm5LWHZxOS1QdzAzU0JHWGNvM3hjTXZyaTM1aEZHSDl6SkZSSEtGTnIyZ3VzWnhtbkZyUjZpbjhyOGZpMjF3eVZRX1hwWHVsNW9fTEFna1Jmc1BhSTTSAbwBQVVfeXFMTUZlR2JRN0VobE9HUXFuZXpxbTYyYnJrdEZiSUpfNzUxWkZ6Y3ZUY0phOXY4WmZXTTE2dVJOQU95T1A2a1BtU0FKLXZEaUw5ZlVZdDQ0REV2NTJFQzd6cVJnb2xhaXhmd0o4dHhKOVZOUWR1eUFLRDM5Tl9xa2I2YlNLdVRpanZrRmdRQno3TVdRZWlEQVFfd0RKNGFFeDVXWXVuZi1YcnpoUXJRU3RMZW1CRl92SkZtWFAzaG4?oc=5",
+      "fecha": "2026-12-14T19:21:20.0000000+00:00"
+    },
+    {
+      "titulo": "Un sistema de inteligencia artificial convierte el móvil en una herramienta para anticipar las complicaciones del pie diabético",
+      "fuente": "Infodiabético",
+      "enlace": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxOa05iZzRJN09PcVpxaVZJajJ4Q25HeC0wTjB5V0x3ajI0MUswcnZYOXMyeDNWNVJjMUFHRHBDbmxxb0hkd1FHTXZiUFBMeGpnamdNdGtYeXVlWE1ObmprVzdVMzVoeUNyc3pHODNPV1hsU3RmZS05YWJZUG44eENLY0pCdVRqY0RJdTdZLWFoSHVXejgzRkxOdWF2dFBQLWlHUVFVc0VZaFp2WUdyOEpobkoycm92MnNvV1JLY3ZvRFNUY0M3U0liTGpUelVYeDdpYkZqVzZNV0w0V19DMkxrcXktWE15b3pzbEFJZXdMSTItYXVDMmJQV0FmcmE5dWJQUjN3UzJpNl8?oc=5",
+      "fecha": "2026-12-14T17:30:23.0000000+00:00"
+    },
+    {
+      "titulo": "En Panamá aumentan los casos de pie diabético porque los pacientes abandonan los tratamientos",
+      "fuente": "Infobae",
+      "enlace": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPTzduMnVNQ0lidjJQdzNQTTJJQjJWQmtOTGNEY0puSUd1aXhkSkZmR2xScEtRZXFWYWtoZ3d0SUVZdDNLNU9iSjAxWEl1bXFSbk5xMU44UnRCM2ROcFh2MjVmUkRLeHFyWU5JQlNtQnJITkRIcjBQTWVVVnl2S1pJZi0yX0hvRTFlcmdfeWktSGx1V0ZiYlJhQjlRSzZGMGtNSGFsVlcxR2FTT0wwTnpRcm9MNjZVNXZrcEdVSjFYcDNJem5Na0xFMWxTZlRnei1kenfSAewBQVVfeXFMTklOZXUtZTJfODZjZU9aclVpdXpuRHBwel9yTEhNQndULXYxVGlQUmtrUndaT0dwMEVwWHpMdXl3RzNlbEFZX25sb2w5UERLNlVnUDlJOTZ6UEZRZ3FLWUZNMWxNUUdUODRIYV84czBtYmdSUzhkdTVPR0JmLWF3TkpFcXBzeC1fUkpkTUZORzRBZ09RNzZpeUpkLTBRUVpycHliQklVOGV6dE5WemE5Qm8ySVlQOEkwV0IyTE9YMWF3MUhlMzBDVDBKYjEwT1FyQXpJNVNNRTFHcUp0NmgyamppZFI1ajBkOEN1aGE?oc=5",
+      "fecha": "2026-12-14T15:44:00.0000000+00:00"
+    },
+    {
+      "titulo": "¿Tienes el dedo pequeño del pie montado sobre otro? La deformidad que puede causar mucho dolor",
+      "fuente": "El Periódico",
+      "enlace": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOcEd5TTY2c1dLWUI3NWZ6c2U5amJoWUtEQVU1cFFxbmdoLVNPTDJYTG5SeTNwTFczOU0xN1REWmsxTlFvaGg5MmNoM1JFMnRxRFVBQXhfbXY5blRPNTBicmVwWTNnQ01maUdRVEc0QUJKeEJ2STVneF95cmtBME9RM21nR3ptSENVa01STE1BS3hZUkF4c0VYM1Zpak5YUkZ4ZlJFeUNBb1ZJdTNsOTkzNW1R0gGyAUFVX3lxTFBfbjBkbHdwTzl3QnExeV9tbEdsX3RxVnNiQzlkTXFxYWRLeWRDV1hKd3lZV3duV0Z4ek0wWDZvcW5DT09qS0hUOHp5SW50aTM5cGNMM1RPS3ZZYy13dkFPUFRuM2dVb3BjUDdrdHZEbzFOWlFleVJqTUF4ek5RMWdPclZNUDc2NldZZGdPTGloQnRxcGJaNGFTZWZKRGdOSl9EUGQ5SWdIdXFKX2FKeWhVZ2c?oc=5",
+      "fecha": "2026-12-14T14:00:16.0000000+00:00"
+    },
+    {
+      "titulo": "Manuel Vidal, podólogo: «Tener el pie plano no significa necesariamente tener una patología»",
+      "fuente": "Ultima Hora",
+      "enlace": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOcVMzZ0E4X2hfVEdZTURDcmtLZTBoMFRzVjk3TXlxczRyVHJHQmhDSGdvdXBjRmNncS0xWEhjWXRUQ204QV9veVB6VlBuSXpHSk9KVThYYjFPckxLUXlqX1VrSkRhdWt1WGxDY2twRVFod3V5NGlESTVPYlE4dXdtY0RGOFdGRnh1WDhyR0FlVlBWYURfZktqQXpLZDRUT1lIWjdzd2tsUUt1TEhlcTRCSDBKS3FyNFFjc2JsbzhsX2ZYei1YamlMWDVraXpGZmNCcmhacW9tNmpCNnlfcmlhMFBJZ1p1d9IB5gFBVV95cUxPbXBRZkdqaUdlVXFXSHpBdHcyZFM3Y25FaVE0cTZ3UEdnc2hjeUZNdngxdkIxR2tMQldIaU9XMllVaW8wZmFLTTBzVEdOeUhNWTdBcWZvcGFCNW9hMmpFSWU3dlJUMDRGZmJqeDRNdXZqejcyM3NreXJncHBTWmZfT2NwTHktWTJrSXNBOWluVnlZOFJRaUN0WE1IZ0prWW9EdC05TTBBV092a2NvTzJwT045dWJEamtacm1sejJ5UUVhaTd6QkRCVS04RFg4b3M2c2hlUng0T05NOWhxVTliNG1MZVd2dw?oc=5",
+      "fecha": "2026-12-14T02:57:33.0000000+00:00"
+    },
+    {
+      "titulo": "Tres asociaciones cántabras logran 27.750 € para podología",
+      "fuente": "boletinbien.com",
+      "enlace": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPMHZ1dkNEZjgwU25pdzVsdXZjeWR5TlhrNlNjZDhZTWJEcTV0VlBjMEpHLURRYndwMzY2WFZHZWR0YTlob1F4VWNZVUFILTlIVElQUzQ3Z3pzcGVOd0FDalJVSHV5TmhWcmRGTERwX2VPdER5b2kwdGtPcW1kQTFYUGkzVGZ1Z0xJWXp6UmdxTVMxUXdWZXl1RnJGaUhMam1OWGhhNWh0ZVRmcU8wbkF3YS1YRC13RHJn?oc=5",
+      "fecha": "2026-12-13T23:16:32.0000000+00:00"
+    },
+    {
+      "titulo": "Abandono de tratamientos dispara los casos de pie diabético en Panamá",
+      "fuente": "El Digital Panamá",
+      "enlace": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOeHhZM2hsU05oeTU3dldvLTZBVEJYQjZsb3Z1bVlZUXdIdU5QTkNRdGkzVWdBMW1MdTBwNVFFQW9fTXIwOG5JQVRkeHJNQktqbHFkeDhXd203Nk5Xd0tQSmNRaVJ3U1Z0V2k4Ti0zcTlfdmlxdEdjSmE0TXZyYU9mei1aYVZjdXlDV20wODBWb2ROZ2FvWVNZb25mcVFCMDA?oc=5",
+      "fecha": "2026-12-12T18:34:33.0000000+00:00"
+    }
+  ]
+}
+  </script>
+  <!-- FIN_NOTICIAS -->
+  <script>
+    const formatoFecha = new Intl.DateTimeFormat('es-PE', {dateStyle:'long', timeZone:'America/Lima'});
+    const lista = document.getElementById('lista');
+    try {
+      const edicion = JSON.parse(document.getElementById('noticias-datos').textContent);
+      const noticias = edicion.noticias.filter(n => /^https:\/\//i.test(n.enlace)).sort((a,b) => Date.parse(b.fecha)-Date.parse(a.fecha)).slice(0,20);
+      noticias.forEach((noticia, indice) => {
+        const elemento = document.createElement('li'); elemento.className = 'noticia';
+        const numero = document.createElement('span'); numero.className = 'numero'; numero.textContent = String(indice+1).padStart(2,'0'); numero.setAttribute('aria-hidden','true');
+        const cuerpo = document.createElement('div'), titulo = document.createElement('h3'), enlace = document.createElement('a');
+        enlace.href = noticia.enlace; enlace.target = '_blank'; enlace.rel = 'noopener noreferrer'; enlace.textContent = noticia.titulo;
+        titulo.appendChild(enlace);
+        const origen = document.createElement('p'); origen.className = 'origen';
+        const fecha = new Date(noticia.fecha); origen.textContent = noticia.fuente + (Number.isNaN(fecha.getTime()) ? '' : ' · ' + formatoFecha.format(fecha));
+        cuerpo.append(titulo, origen); elemento.append(numero, cuerpo); lista.appendChild(elemento);
+      });
+      const fechaEdicion = new Date(edicion.actualizado);
+      document.getElementById('actualizado').textContent = Number.isNaN(fechaEdicion.getTime()) ? 'Edición sin fecha disponible' : 'Edición del ' + formatoFecha.format(fechaEdicion);
+      document.getElementById('total').textContent = 'Noticias mostradas · ' + noticias.length;
+      if (!noticias.length) lista.textContent = 'No hay noticias disponibles en esta edición.';
+    } catch (error) {
+      document.getElementById('actualizado').textContent = 'No se pudo cargar la edición del boletín.';
+      lista.textContent = 'Intenta recargar la página más tarde.';
+    }
+    document.getElementById('pdf').addEventListener('click', () => window.print());
+  </script>
+</body>
+</html>
